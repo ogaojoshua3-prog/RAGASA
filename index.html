@@ -1,1 +1,1823 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAGASA — Find the vibe. Catch the wave.</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Syne, Space Grotesk, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            syne: ['Syne', 'sans-serif'],
+            space: ['Space Grotesk', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0a0a0c',
+            lime: '#ccff00',
+            magenta: '#ff007f',
+            violet: '#7928ca',
+            cyan: '#00f2fe',
+          },
+          boxShadow: {
+            'neon-lime': '0 0 20px rgba(204, 255, 0, 0.35)',
+            'neon-magenta': '0 0 20px rgba(255, 0, 127, 0.35)',
+            'neon-cyan': '0 0 20px rgba(0, 242, 254, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base Reset & Nightlife Scrollbar */
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+      background-color: #0a0a0c;
+      color: #f8fafc;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0a0a0c;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0a0c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ccff00;
+    }
+
+    /* Subtle Animated Mesh Gradient Background */
+    .mesh-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: 
+        radial-gradient(circle at 12% 18%, rgba(204, 255, 0, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(255, 0, 127, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 75% 80%, rgba(121, 40, 202, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 20% 85%, rgba(0, 242, 254, 0.11) 0%, transparent 40%),
+        #0a0a0c;
+      filter: blur(40px);
+      animation: meshDrift 18s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    /* Subtle Film Grain Texture Overlay */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.035;
+      pointer-events: none;
+      background-image: radial-gradient(#ffffff 0.7px, transparent 0.7px);
+      background-size: 16px 16px;
+    }
+
+    @keyframes meshDrift {
+      0% { transform: scale(1) translate(0, 0); }
+      50% { transform: scale(1.06) translate(1.5%, -1.5%); }
+      100% { transform: scale(1.02) translate(-1.5%, 1.5%); }
+    }
+
+    /* Kinetic Logo Glitch/Glow Hover */
+    .logo-kinetic {
+      letter-spacing: -0.04em;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), text-shadow 0.25s ease;
+    }
+    .logo-kinetic:hover {
+      transform: skewX(-6deg) scale(1.04);
+      text-shadow: -2px 0 #ff007f, 2px 0 #00f2fe;
+    }
+
+    /* Glassmorphic Brutalist Card */
+    .party-card {
+      background: rgba(18, 18, 22, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .party-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(204, 255, 0, 0.55);
+      box-shadow: 0 18px 40px -15px rgba(204, 255, 0, 0.18), 0 0 0 1px rgba(204, 255, 0, 0.2);
+    }
+
+    /* Tilted Sticker Badge */
+    .sticker {
+      transform: rotate(-3deg);
+      box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.85);
+      transition: transform 0.2s ease;
+    }
+    .party-card:hover .sticker {
+      transform: rotate(2deg) scale(1.05);
+    }
+
+    /* Heart Save Pop Animation */
+    @keyframes popBounce {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.38); }
+      70% { transform: scale(0.92); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop {
+      animation: popBounce 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Marquee Ticker */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Hide Scrollbar for horizontal pill strips */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Modal & Drawer Transitions */
+    .drawer-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer-backdrop.open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-card {
+      transform: translateY(24px) scale(0.96);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Neon Cursor Glow */
+    #cursorGlow {
+      position: fixed;
+      width: 280px;
+      height: 280px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(204,255,0,0.14) 0%, rgba(255,0,127,0.08) 45%, transparent 72%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Floating Emoji Burst */
+    @keyframes floatUpFade {
+      0% { transform: translate(-50%, 0) scale(0.9) rotate(0deg); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--drift, 0px)), -68px) scale(1.45) rotate(var(--rot, 15deg)); opacity: 0; }
+    }
+    .emoji-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 90;
+      font-size: 1.35rem;
+      animation: floatUpFade 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Roulette Slot Glow & Pulse */
+    @keyframes rouletteGlow {
+      0%, 100% { box-shadow: 0 0 24px rgba(204,255,0,0.35), 0 0 48px rgba(255,0,127,0.2); }
+      50% { box-shadow: 0 0 36px rgba(0,242,254,0.5), 0 0 64px rgba(204,255,0,0.35); }
+    }
+    .roulette-glow {
+      animation: rouletteGlow 2.4s ease-in-out infinite;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 80;
+    }
+  </style>
+</head>
+<body class="selection:bg-lime selection:text-black">
+
+  <!-- Neon Cursor Glow & Confetti Canvas -->
+  <div id="cursorGlow" class="hidden md:block opacity-0"></div>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Animated Ambient Background & Grain -->
+  <div class="mesh-bg"></div>
+  <div class="noise-overlay"></div>
+
+  <!-- Top Kinetic Live Ticker -->
+  <div class="w-full bg-lime text-black font-space font-bold text-xs uppercase tracking-widest py-1.5 overflow-hidden border-b border-black">
+    <div class="marquee-track">
+      <div class="flex items-center gap-6 px-3">
+        <span>⚡ NO SLEEP TILL MONDAY (JK DRINK WATER)</span>
+        <span>•</span>
+        <span>🔥 12 HOT PARTIES DROPPING THIS WEEK</span>
+        <span>•</span>
+        <span>🪩 CERTIFIED MAIN CHARACTER ENERGY ONLY</span>
+        <span>•</span>
+        <span>💀 YOUR BANK ACCOUNT SAID "MAYBE NEXT WEEK"</span>
+        <span>•</span>
+        <span>🎧 NO GATEKEEPING. ALL VIBES.</span>
+        <span>•</span>
+        <span>🎟️ FREE COVERS + VIP TABLES UPDATED</span>
+        <span>•</span>
+        <span>⚡ NO SLEEP TILL MONDAY (JK DRINK WATER)</span>
+        <span>•</span>
+        <span>🔥 12 HOT PARTIES DROPPING THIS WEEK</span>
+        <span>•</span>
+        <span>🪩 CERTIFIED MAIN CHARACTER ENERGY ONLY</span>
+        <span>•</span>
+        <span>💀 YOUR BANK ACCOUNT SAID "MAYBE NEXT WEEK"</span>
+        <span>•</span>
+        <span>🎧 NO GATEKEEPING. ALL VIBES.</span>
+        <span>•</span>
+        <span>🎟️ FREE COVERS + VIP TABLES UPDATED</span>
+        <span>•</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Glass Navbar -->
+  <header class="sticky top-0 z-40 w-full bg-[#0a0a0c]/75 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#" onclick="resetAllFilters(); window.scrollTo({top:0,behavior:'smooth'}); return false;" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-lime via-cyan to-magenta flex items-center justify-center text-black font-syne font-extrabold text-xl shadow-neon-lime group-hover:rotate-12 transition-transform">
+          R
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="logo-kinetic font-syne font-extrabold text-2xl sm:text-3xl text-white">RAGASA</span>
+          <span class="font-space text-[10px] tracking-[0.22em] text-lime uppercase hidden sm:block">Afterdark Radar</span>
+        </div>
+      </a>
+
+      <!-- Center Quick Nav (Desktop) -->
+      <nav class="hidden md:flex items-center gap-1 bg-white/5 p-1 rounded-full border border-white/10">
+        <button onclick="quickSchedule('tonight')" class="px-4 py-1.5 rounded-full text-xs font-space font-bold uppercase tracking-wider text-zinc-300 hover:text-black hover:bg-lime transition-all">Tonight</button>
+      <!-- Right Actions: Sound FX + My List Button -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="soundToggleBtn" onclick="toggleSound()" title="Toggle Arcade Sound FX" class="flex items-center gap-1.5 px-3 py-2.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 text-zinc-300 hover:text-lime font-space font-bold text-xs uppercase tracking-wider transition-all active:scale-95">
+          <i id="soundIcon" data-lucide="volume-x" class="w-4 h-4"></i>
+          <span class="hidden sm:inline" id="soundLabel">SFX Off</span>
+        </button>
+        <button id="openListBtnNav" onclick="openDrawer()" class="relative flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-white text-black font-space font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-lime transition-all shadow-lg active:scale-95">
+          <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+          <span>My Night</span>
+          <span id="navBadge" class="ml-0.5 min-w-[20px] h-5 px-1.5 rounded-full bg-black text-lime text-[11px] font-bold flex items-center justify-center transition-transform">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-28">
+
+    <!-- Hero Section -->
+    <section class="relative mb-10 sm:mb-14 text-center max-w-4xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 backdrop-blur-md mb-5">
+      <p id="heroSubtitle" class="font-inter text-zinc-400 text-sm sm:text-lg max-w-2xl mx-auto mb-6 leading-relaxed">
+        No more dead group chats. Filter underground raves, rooftop sets, and free-cover jams by vibe, beat, and budget—then copy the itinerary straight to the GC.
+      </p>
+
+      <!-- Arcade "Spin the Night" Roulette CTA -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-7">
+        <button onclick="openRoulette()" class="roulette-glow px-6 sm:px-8 py-3.5 rounded-full bg-gradient-to-r from-lime via-cyan to-magenta text-black font-syne font-extrabold text-sm sm:text-base uppercase tracking-wider border-2 border-black hover:scale-105 active:scale-95 transition-transform flex items-center gap-2">
+          <span class="text-lg">🎰</span> Spin the Night
+        </button>
+        <button onclick="document.getElementById('moodBanner').scrollIntoView({behavior:'smooth', block:'center'})" class="px-5 py-3.5 rounded-full bg-white/5 hover:bg-white/15 text-white border border-white/15 font-space font-bold text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-95 flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-4 h-4 text-magenta"></i> Vibe Check Quiz
+        </button>
+      </div>
+
+      <!-- Sleek Search Bar -->
+      <div class="relative max-w-3xl mx-auto group mb-8 px-1">
+        <div class="absolute -inset-0.5 rounded-full bg-gradient-to-r from-lime via-cyan to-magenta opacity-30 group-focus-within:opacity-90 blur-md transition duration-300"></div>
+        <div class="relative flex items-center bg-[#121216]/95 backdrop-blur-xl border border-white/15 group-focus-within:border-lime/60 rounded-full px-5 sm:px-6 py-3 sm:py-3.5 shadow-2xl transition-colors">
+          <i data-lucide="search" class="w-5 h-5 text-lime shrink-0 mr-3.5"></i>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search party name, venue, district, or DJ..."
+            class="w-full bg-transparent text-white placeholder-zinc-500 text-sm sm:text-base focus:outline-none font-inter tracking-wide"
+          />
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden p-1.5 ml-2 text-zinc-400 hover:text-black hover:bg-lime rounded-full transition-all" title="Clear search (Esc)">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Vibe Pill Tags -->
+      <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-2 -mx-4 px-4 sm:mx-0 sm:px-0" id="vibePillsContainer">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- 'Vibe Check' Quick Mood Matchmaker Banner -->
+    <section id="moodBanner" class="mb-7 rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-[#171226]/90 via-[#121218]/90 to-[#0e1f22]/90 border border-white/15 backdrop-blur-xl shadow-2xl">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-[11px] font-space font-bold uppercase tracking-widest text-lime mb-1">
+            <span>⚡ Quick Vibe Check</span>
+          </div>
+          <h2 class="font-syne font-extrabold text-lg sm:text-xl text-white">How unhinged are we tonight?</h2>
+          <p id="moodStatusText" class="text-xs text-zinc-400 mt-0.5">Pick a mood to auto-tune the feed for your squad.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+          <button onclick="setMood('chill')" data-mood="chill" class="mood-btn flex-1 md:flex-none px-4 py-2.5 rounded-2xl bg-white/5 hover:bg-cyan/20 border border-white/10 hover:border-cyan text-xs font-space font-bold uppercase tracking-wider text-zinc-200 transition-all active:scale-95">
+            😌 Chill
+          </button>
+          <button onclick="setMood('main')" data-mood="main" class="mood-btn flex-1 md:flex-none px-4 py-2.5 rounded-2xl bg-white/5 hover:bg-magenta/20 border border-white/10 hover:border-magenta text-xs font-space font-bold uppercase tracking-wider text-zinc-200 transition-all active:scale-95">
+            ✨ Main Character
+          </button>
+          <button onclick="setMood('full')" data-mood="full" class="mood-btn flex-1 md:flex-none px-4 py-2.5 rounded-2xl bg-white/5 hover:bg-lime/20 border border-white/10 hover:border-lime text-xs font-space font-bold uppercase tracking-wider text-zinc-200 transition-all active:scale-95">
+            🔥 Full Send
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Multi-Filter Control Bar -->
+    <section class="bg-[#121216]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-4 sm:p-5 mb-8 shadow-2xl">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        
+        <!-- Music / Genre Filter -->
+        <div class="flex flex-col gap-1.5">
+          <label class="text-[11px] font-space font-bold uppercase tracking-widest text-zinc-400 flex items-center gap-1.5 px-1">
+            <i data-lucide="disc-3" class="w-3.5 h-3.5 text-cyan"></i> Music / Genre
+          </label>
+          <select id="genreFilter" class="w-full bg-[#1a1a22] text-white text-sm font-medium rounded-xl px-3.5 py-2.5 border border-white/10 focus:border-cyan focus:outline-none cursor-pointer transition-colors">
+            <option value="all">All Genres</option>
+            <option value="Techno">Techno</option>
+            <option value="House">House</option>
+            <option value="Hip-Hop">Hip-Hop</option>
+            <option value="Afrobeats">Afrobeats</option>
+            <option value="Pop/Throwback">Pop / Throwback</option>
+            <option value="Indie/Live">Indie / Live</option>
+          </select>
+        </div>
+
+        <!-- Entrance Fee / Price Filter -->
+        <div class="flex flex-col gap-1.5">
+          <label class="text-[11px] font-space font-bold uppercase tracking-widest text-zinc-400 flex items-center gap-1.5 px-1">
+            <i data-lucide="ticket" class="w-3.5 h-3.5 text-lime"></i> Entrance Fee
+          </label>
+          <select id="priceFilter" class="w-full bg-[#1a1a22] text-white text-sm font-medium rounded-xl px-3.5 py-2.5 border border-white/10 focus:border-lime focus:outline-none cursor-pointer transition-colors">
+            <option value="all">Any Budget</option>
+            <option value="free">Free / No Cover</option>
+            <option value="under300">Under ₱300</option>
+            <option value="300to700">₱300 – ₱700</option>
+            <option value="over700">₱700+ / VIP</option>
+          </select>
+        </div>
+
+        <!-- Schedule / Date Filter -->
+        <div class="flex flex-col gap-1.5">
+          <label class="text-[11px] font-space font-bold uppercase tracking-widest text-zinc-400 flex items-center gap-1.5 px-1">
+            <i data-lucide="calendar-days" class="w-3.5 h-3.5 text-magenta"></i> Schedule
+          </label>
+          <select id="dateFilter" class="w-full bg-[#1a1a22] text-white text-sm font-medium rounded-xl px-3.5 py-2.5 border border-white/10 focus:border-magenta focus:outline-none cursor-pointer transition-colors">
+            <option value="all">All Dates</option>
+            <option value="tonight">Tonight (Sun)</option>
+            <option value="tomorrow">Tomorrow (Mon)</option>
+            <option value="weekend">This Weekend</option>
+            <option value="nextweek">Next Week</option>
+          </select>
+        </div>
+
+        <!-- Sort Dropdown -->
+        <div class="flex flex-col gap-1.5">
+          <label class="text-[11px] font-space font-bold uppercase tracking-widest text-zinc-400 flex items-center gap-1.5 px-1">
+            <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-violet"></i> Sort By
+          </label>
+          <select id="sortFilter" class="w-full bg-[#1a1a22] text-white text-sm font-medium rounded-xl px-3.5 py-2.5 border border-white/10 focus:border-violet focus:outline-none cursor-pointer transition-colors">
+            <option value="hype">Hype / Trending 🔥</option>
+            <option value="priceAsc">Price: Low to High</option>
+            <option value="dateAsc">Earliest Date</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Status Bar: Live Results Count + Reset -->
+      <div class="mt-4 pt-3.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span id="resultsCount" class="font-space font-bold text-sm text-white">12 parties</span>
+          <span class="text-xs text-zinc-400">found matching your vibe</span>
+        </div>
+        <button id="resetFiltersBtn" onclick="resetAllFilters()" class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-magenta/15 hover:bg-magenta text-magenta hover:text-white border border-magenta/40 text-xs font-space font-bold uppercase tracking-wider transition-all">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- Party Cards Grid -->
+    <section id="partyGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+      <!-- Cards injected dynamically by JS -->
+    </section>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden flex-col items-center justify-center text-center py-20 px-4 bg-[#121216]/60 border border-dashed border-white/15 rounded-3xl">
+      <div class="text-5xl mb-4">🪩</div>
+      <h3 class="font-syne font-bold text-2xl text-white mb-2">No vibes match that combo</h3>
+      <p class="text-zinc-400 text-sm max-w-md mb-6">Try widening your budget, switching genres, or clearing your search to see what else is popping off.</p>
+      <button onclick="resetAllFilters()" class="px-6 py-3 rounded-full bg-lime text-black font-space font-bold text-sm uppercase tracking-wider hover:shadow-neon-lime transition-all">
+        Show All Parties
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Floating Mobile/Quick Action "My Night" Button -->
+  <button onclick="openDrawer()" class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-lime text-black font-space font-extrabold text-xs uppercase tracking-wider shadow-neon-lime border-2 border-black hover:scale-105 active:scale-95 transition-transform md:hidden">
+    <i data-lucide="sparkles" class="w-4 h-4"></i>
+    <span>My List</span>
+    <span id="floatBadge" class="w-5 h-5 rounded-full bg-black text-lime text-[11px] flex items-center justify-center">0</span>
+  </button>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-[#0a0a0c]/80 backdrop-blur-lg py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <span class="font-syne font-extrabold text-xl text-white">RAGASA</span>
+        <p class="text-xs text-zinc-500 mt-1">Party responsibly. Stay hydrated. Look out for your squad. 💧</p>
+      </div>
+      <div class="flex items-center gap-4 text-xs font-space uppercase tracking-wider text-zinc-400">
+        <span class="text-lime">● Live Feed</span>
+        <span>Built for Gen Z</span>
+        <span>© 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PARTY DETAILS MODAL -->
+  <div id="detailsModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md">
+    <div class="absolute inset-0" onclick="closeModal()"></div>
+    <div class="modal-card relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-[#111115] border border-white/15 rounded-3xl shadow-2xl">
+      <!-- Close Button -->
+      <button onclick="closeModal()" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white hover:bg-lime hover:text-black flex items-center justify-center transition-all">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Modal Dynamic Content -->
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- "MY NIGHT OUT" SLIDE-OVER DRAWER -->
+  <div id="listDrawer" class="drawer-backdrop fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm">
+    <div class="absolute inset-0" onclick="closeDrawer()"></div>
+    <aside class="drawer-panel relative w-full max-w-md h-full bg-[#0e0e12] border-l border-white/15 flex flex-col shadow-2xl">
+      
+      <!-- Drawer Header -->
+      <div class="p-5 sm:p-6 border-b border-white/10 flex items-center justify-between bg-[#121218]">
+        <div>
+          <h2 class="font-syne font-extrabold text-2xl text-white flex items-center gap-2">
+            My Night Out <span class="text-lime">✦</span>
+          </h2>
+          <p class="text-xs text-zinc-400 font-inter mt-0.5">Your saved squad itinerary & budget</p>
+        </div>
+        <button onclick="closeDrawer()" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 text-zinc-300 hover:text-white flex items-center justify-center transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Drawer Body (Saved List) -->
+      <div id="drawerList" class="flex-1 overflow-y-auto p-5 space-y-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Drawer Footer (Chaos Meter + Split Bill + Reminder + Actions) -->
+      <div class="p-5 border-t border-white/10 bg-[#121218] space-y-3">
+        <!-- Chaos Level Meter -->
+        <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+          <div class="flex items-center justify-between text-[11px] font-space font-bold uppercase tracking-wider mb-1.5">
+            <span class="text-zinc-400">Chaos Level</span>
+            <span id="chaosLabel" class="text-cyan">🧘 Hydrated & Home</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-black/60 overflow-hidden">
+            <div id="chaosBar" class="h-full w-0 rounded-full bg-gradient-to-r from-cyan via-lime to-magenta transition-all duration-500"></div>
+          </div>
+        </div>
+
+        <!-- Split the Bill / Squad Size Calculator -->
+        <div class="flex items-center justify-between px-3 py-2.5 rounded-2xl bg-[#181820] border border-white/10">
+          <div>
+            <span class="block text-[10px] font-space uppercase tracking-widest text-zinc-400">Split Squad Damage</span>
+            <span id="perPersonTotal" class="font-syne font-bold text-base text-cyan">₱0 / pax</span>
+          </div>
+          <div class="flex items-center gap-2 bg-black/50 rounded-full px-2 py-1 border border-white/10">
+            <button onclick="changeSquadSize(-1)" class="w-6 h-6 rounded-full bg-white/10 hover:bg-lime hover:text-black text-white font-bold text-xs flex items-center justify-center transition-colors">−</button>
+            <span id="squadSizeVal" class="font-space font-bold text-xs text-white min-w-[44px] text-center">4 pax</span>
+            <button onclick="changeSquadSize(1)" class="w-6 h-6 rounded-full bg-white/10 hover:bg-lime hover:text-black text-white font-bold text-xs flex items-center justify-center transition-colors">+</button>
+          </div>
+        </div>
+
+        <!-- Funny Pre-Game Reminder -->
+        <div id="pregameReminder" class="text-[11px] text-zinc-400 italic text-center px-2">
+          💡 Reminder: Charge your phone to 100% before you leave the house.
+        </div>
+
+        <div class="flex items-center justify-between px-1">
+          <span class="text-xs font-space uppercase tracking-widest text-zinc-400">Est. Door Total</span>
+          <span id="drawerTotal" class="font-syne font-extrabold text-2xl text-lime">₱0</span>
+        </div>
+        <button id="copyPlanBtn" onclick="copySquadPlan()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-lime via-cyan to-lime bg-[length:200%_auto] text-black font-space font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 hover:shadow-neon-lime active:scale-[0.98] transition-all">
+          <i data-lucide="copy" class="w-4 h-4"></i> Copy Squad Plan for GC
+        </button>
+        <button id="clearListBtn" onclick="clearSavedList()" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-magenta/20 text-zinc-400 hover:text-magenta text-xs font-space font-bold uppercase tracking-wider transition-colors">
+          Clear All Saved
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 'SPIN THE NIGHT' PARTY ROULETTE MODAL -->
+  <div id="rouletteModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="absolute inset-0" onclick="closeRoulette()"></div>
+    <div class="modal-card relative w-full max-w-lg bg-[#111116] border-2 border-lime/50 rounded-3xl p-6 sm:p-7 shadow-neon-lime overflow-hidden">
+      <button onclick="closeRoulette()" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/10 hover:bg-lime hover:text-black text-white flex items-center justify-center transition-all">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="text-center mb-5">
+        <span class="inline-block px-3 py-1 rounded-full bg-magenta/20 border border-magenta/40 text-magenta font-space font-bold text-[10px] uppercase tracking-widest mb-2">
+          🎰 Fate Decided For You
+        </span>
+        <h2 class="font-syne font-extrabold text-2xl sm:text-3xl text-white">Spin the Night</h2>
+        <p class="text-xs text-zinc-400 mt-1">Can't pick a spot? Let the neon wheel handle it.</p>
+      </div>
+
+      <!-- Slot Display Window -->
+      <div id="rouletteWindow" class="relative rounded-2xl border border-white/15 bg-[#09090d] p-5 min-h-[168px] flex flex-col items-center justify-center text-center mb-5 overflow-hidden transition-all">
+        <div id="rouletteEmoji" class="text-4xl mb-2">🪩</div>
+        <div id="rouletteTitle" class="font-syne font-extrabold text-xl sm:text-2xl text-white leading-tight mb-1">Hit SPIN to roll the dice</div>
+        <div id="rouletteMeta" class="text-xs font-space text-zinc-400 uppercase tracking-wider">Cycling through your active filters</div>
+      </div>
+
+      <!-- Roulette Actions -->
+      <div class="flex flex-col gap-2.5">
+        <button id="spinTriggerBtn" onclick="runRouletteSpin()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-lime via-cyan to-magenta text-black font-syne font-extrabold text-sm uppercase tracking-wider hover:scale-[1.02] active:scale-95 transition-transform">
+          🎰 Spin Now!
+        </button>
+        <div id="rouletteResultActions" class="hidden grid grid-cols-2 gap-2.5">
+          <button onclick="lockRoulettePick()" class="py-3 rounded-xl bg-lime text-black font-space font-extrabold text-xs uppercase tracking-wider hover:shadow-neon-lime active:scale-95 transition-all">
+            🔒 Lock It In
+          </button>
+          <button onclick="viewRoulettePick()" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 font-space font-bold text-xs uppercase tracking-wider active:scale-95 transition-all">
+            View Details
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] flex flex-col items-center gap-2 pointer-events-none w-[92%] max-w-sm"></div>
+
+  <script>
+    // =========================================================================
+    // 1. DATA, CONSTANTS & STATE
+    // =========================================================================
+    const VIBE_OPTIONS = ['All Vibes', 'Rave', 'Rooftop', 'Y2K', 'Afrobeats', 'Indie', 'Free Cover'];
+    const REACTION_EMOJIS = ['🔥', '🪩', '🍸', '💀'];
+
+    const MOOD_CONFIG = {
+      chill: {
+        label: 'Chill mode active: Rooftop views, low-stress vibes & easy budgets.',
+        subtitle: 'Easy drinks, golden-hour rooftops, and zero-stress hangouts for the squad.',
+        vibe: 'Rooftop',
+        price: 'all',
+        date: 'all'
+      },
+      main: {
+        label: 'Main Character mode: Dress loud, take 400 pics, own the dancefloor.',
+        subtitle: 'Main character energy unlocked. Fits ready, flash on, vibes immaculate.',
+        vibe: 'Y2K',
+        price: 'all',
+        date: 'all'
+      },
+      full: {
+        label: 'Full Send mode: Heavy bass, late-night raves & zero bedtime.',
+        subtitle: 'No sleep till Monday. Underground bass, neon lasers, and pure chaos.',
+        vibe: 'Rave',
+        price: 'all',
+        date: 'all'
+      }
+    };
+
+    const PREGAME_REMINDERS = [
+      '💡 Reminder: Charge your phone to 100% before you leave the house.',
+      '💧 Drink one glass of water for every bad decision you plan to make.',
+      '🚗 Book the ride home BEFORE the surge pricing humbles the GC.',
+      '👟 Wear comfy shoes if you know you’re gonna be standing till 4 AM.',
+      '📸 Turn flash on, take the blurry group pic, regret nothing.'
+    ];
+
+    const PARTIES = [
+      {
+        id: 'neon-riot',
+        title: 'NEON RIOT: Warehouse 09',
+        venue: 'The Vault Warehouse',
+        district: 'Poblacion',
+        address: '42 Don Pedro St, Makati',
+        dateCategory: 'tonight',
+        dateLabel: 'Tonight (Sun)',
+        dateSort: 1,
+        time: '10:00 PM – 4:00 AM',
+        price: 500,
+        priceLabel: '₱500',
+        going: 342,
+        vibe: 'Rave',
+        genres: ['Techno', 'House'],
+        sticker: 'SELLING FAST',
+        stickerColor: 'bg-lime text-black',
+        gradient: 'linear-gradient(135deg, #ccff00 0%, #7928ca 100%)',
+        image: 'https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?auto=format&fit=crop&w=900&q=80',
+        description: 'Sweaty industrial techno inside an abandoned print warehouse with 360° strobe cages and zero VIP tables.',
+        vibeNotes: 'Pure underground energy. Earplugs recommended, black fits encouraged.',
+        lineup: [
+          { time: '10:00 PM', dj: 'DJ Kiko' },
+          { time: '12:00 AM', dj: 'MIRA.WAV' },
+          { time: '2:00 AM', dj: 'SUBZERO99' }
+        ],
+        priceTiers: [
+          { name: 'Early Bird (Before 11 PM)', cost: '₱350' },
+          { name: 'Door Charge', cost: '₱500 w/ 1 drink' }
+        ],
+        dressCode: 'Streetwear, mesh, cargo, all black everything.',
+        rules: '18+ only. No flash on the dancefloor. Good vibes only.'
+      },
+      {
+        id: 'skyline-sunset',
+        title: 'SKYLINE SUNSET SESSIONS',
+        venue: 'Cloud 9 Deck',
+        district: 'BGC',
+        address: '28th Floor, High Street Tower',
+        dateCategory: 'tonight',
+        dateLabel: 'Tonight (Sun)',
+        dateSort: 2,
+        time: '6:00 PM – 12:00 AM',
+        price: 0,
+        priceLabel: 'FREE',
+        going: 215,
+        vibe: 'Rooftop',
+        genres: ['House', 'Afrobeats'],
+        sticker: 'NO COVER',
+        stickerColor: 'bg-cyan text-black',
+        gradient: 'linear-gradient(135deg, #00f2fe 0%, #ff007f 100%)',
+        image: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80',
+        description: 'Golden hour cocktails, open-air skyline views, and breezy afro-house grooves to end the weekend right.',
+        vibeNotes: 'Chill enough to talk, lit enough to dance by 9 PM.',
+        lineup: [
+          { time: '6:00 PM', dj: 'SOLAR' },
+          { time: '8:30 PM', dj: 'Tali & Friends' },
+          { time: '10:30 PM', dj: 'DJ Nori' }
+        ],
+        priceTiers: [
+          { name: 'Guestlist Entry', cost: 'FREE' },
+          { name: 'Cocktail Pitcher Bundle', cost: '₱950 / 4 pax' }
+        ],
+        dressCode: 'Smart casual, coastal cool, clean sneakers okay.',
+        rules: 'Tables held until 8 PM. 21+ for bar service.'
+      },
+      {
+        id: 'y2k-fever',
+        title: 'Y2K FEVER: 2000s Throwback',
+        venue: 'Club Chrome',
+        district: 'Tomas Morato',
+        address: '118 Scout Lazcano St',
+        dateCategory: 'weekend',
+        dateLabel: 'Sat, Jan 2',
+        dateSort: 4,
+        time: '9:30 PM – 3:00 AM',
+        price: 250,
+        priceLabel: '₱250',
+        going: 418,
+        vibe: 'Y2K',
+        genres: ['Pop/Throwback', 'Hip-Hop'],
+        sticker: 'MAIN CHARACTER',
+        stickerColor: 'bg-magenta text-white',
+        gradient: 'linear-gradient(135deg, #ff007f 0%, #7928ca 100%)',
+        image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80',
+        description: 'Nothing but Britney, Rihanna, early Drake, and digicam flash pics all night long.',
+        vibeNotes: 'Everyone knows every single word. Bring your vocal cords.',
+        lineup: [
+          { time: '9:30 PM', dj: 'BlingBoi' },
+          { time: '11:30 PM', dj: 'DJ Candyflip' },
+          { time: '1:30 AM', dj: 'FlipPhone' }
+        ],
+        priceTiers: [
+          { name: 'In Y2K Fit', cost: '₱200' },
+          { name: 'Standard Door', cost: '₱250' }
+        ],
+        dressCode: 'Metallic, butterfly clips, baggy denim, shades indoors.',
+        rules: 'No bad energy. Sing loud or go home.'
+      },
+      {
+        id: 'lagos-to-manila',
+        title: 'LAGOS TO MANILA: Afro Night',
+        venue: 'Sauna Bar',
+        district: 'Poblacion',
+        address: '5680 Don Pedro St',
+        dateCategory: 'tomorrow',
+        dateLabel: 'Tomorrow (Mon)',
+        dateSort: 3,
+        time: '9:00 PM – 2:30 AM',
+        price: 300,
+        priceLabel: '₱300',
+        going: 189,
+        vibe: 'Afrobeats',
+        genres: ['Afrobeats', 'Hip-Hop'],
+        sticker: 'SWEATY & LIT',
+        stickerColor: 'bg-lime text-black',
+        gradient: 'linear-gradient(135deg, #ff007f 0%, #ccff00 100%)',
+        image: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=900&q=80',
+        description: 'Amapiano, Afrobeats, and dancehall drums packed into a neon-soaked dancefloor.',
+        vibeNotes: 'High-energy waistlines required. Zero wallflowers allowed.',
+        lineup: [
+          { time: '9:00 PM', dj: 'Kora' },
+          { time: '11:00 PM', dj: 'Rhythm Selecta' },
+          { time: '1:00 AM', dj: 'Zuri' }
+        ],
+        priceTiers: [
+          { name: 'Door Fee', cost: '₱300' },
+          { name: 'Group of 5', cost: '₱1,200 total' }
+        ],
+        dressCode: 'Bold colors, breezy linen, fresh kicks.',
+        rules: 'Respect the dancefloor space.'
+      },
+      {
+        id: 'indie-basement',
+        title: 'FUZZ & STATIC: Live Indie Night',
+        venue: 'The Basement Room',
+        district: 'Cubao Expo',
+        address: 'Gen. Romulo Ave, QC',
+        dateCategory: 'weekend',
+        dateLabel: 'Fri, Jan 1',
+        dateSort: 5,
+        time: '7:30 PM – 1:00 AM',
+        price: 200,
+        priceLabel: '₱200',
+        going: 164,
+        vibe: 'Indie',
+        genres: ['Indie/Live'],
+        sticker: 'UNDERGROUND',
+        stickerColor: 'bg-cyan text-black',
+        gradient: 'linear-gradient(135deg, #7928ca 0%, #00f2fe 100%)',
+        image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=900&q=80',
+        description: 'Four local dream-pop and garage rock bands playing raw sets inches away from the crowd.',
+        vibeNotes: 'Cheap beer, vinyl swaps, and discovering your next favorite band.',
+        lineup: [
+          { time: '8:00 PM', dj: 'Velvet Noise' },
+          { time: '9:15 PM', dj: 'Paper Planes' },
+          { time: '10:30 PM', dj: 'Neon Static' }
+        ],
+        priceTiers: [
+          { name: 'Student ID', cost: '₱150' },
+          { name: 'Walk-in', cost: '₱200 w/ beer' }
+        ],
+        dressCode: 'Thrifted jackets, band tees, Converse.',
+        rules: 'Support the local merch table!'
+      },
+      {
+        id: 'vip-penthouse',
+        title: 'MIDNIGHT PENTHOUSE: VIP Gala',
+        venue: 'Aether Skybar',
+        district: 'BGC',
+        address: '38th Floor, Uptown Parade',
+        dateCategory: 'nextweek',
+        dateLabel: 'Fri, Jan 8',
+        dateSort: 6,
+        time: '10:00 PM – 4:00 AM',
+        price: 1000,
+        priceLabel: '₱1,000',
+        going: 290,
+        vibe: 'Rooftop',
+        genres: ['Hip-Hop', 'House'],
+        sticker: 'VIP ENERGY',
+        stickerColor: 'bg-magenta text-white',
+        gradient: 'linear-gradient(135deg, #00f2fe 0%, #7928ca 100%)',
+        image: 'https://images.unsplash.com/photo-1566737236500-c8ac43014a67?auto=format&fit=crop&w=900&q=80',
+        description: 'Dress to impress for our biggest New Year rooftop blowout with guest DJs and LED skyline visuals.',
+        vibeNotes: 'High-end chaos. Split a table with the squad if you can.',
+        lineup: [
+          { time: '10:00 PM', dj: 'DJ Luxe' },
+          { time: '12:30 AM', dj: 'KAIRO' },
+          { time: '2:30 AM', dj: 'VEX' }
+        ],
+        priceTiers: [
+          { name: 'General Access', cost: '₱1,000 consumable' },
+          { name: 'VIP Table (6 pax)', cost: '₱12,000' }
+        ],
+        dressCode: 'Upscale nightlife. No flip-flops or gym wear.',
+        rules: 'Strict door policy. Valid ID required.'
+      }
+    ];
+
+    const state = {
+      search: '',
+      vibe: 'All Vibes',
+      genre: 'all',
+      price: 'all',
+      date: 'all',
+      sort: 'hype',
+      mood: null,
+      savedIds: JSON.parse(localStorage.getItem('ragasa_saved_parties') || '[]'),
+      reactions: JSON.parse(localStorage.getItem('ragasa_reactions') || '{}'),
+      squadSize: 4,
+      soundOn: false,
+      roulettePickId: null,
+      isSpinning: false
+    };
+
+    // =========================================================================
+    // 2. SOUND FX, CONFETTI & EMOJI BURST HELPERS
+    // =========================================================================
+    let audioCtx = null;
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      const icon = document.getElementById('soundIcon');
+      const label = document.getElementById('soundLabel');
+      if (icon) icon.setAttribute('data-lucide', state.soundOn ? 'volume-2' : 'volume-x');
+      if (label) label.textContent = state.soundOn ? 'SFX On' : 'SFX Off';
+      lucide.createIcons();
+      if (state.soundOn) {
+        playTone(587.33, 0.08, 'triangle', 0.06);
+        showToast('Arcade SFX enabled 🔊', 'lime');
+      }
+    }
+
+    function playTone(freq = 440, duration = 0.08, type = 'sine', volume = 0.05) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) { /* audio not allowed */ }
+    }
+
+    function playWinChime() {
+      playTone(523.25, 0.1, 'triangle', 0.06);
+      setTimeout(() => playTone(659.25, 0.1, 'triangle', 0.06), 90);
+      setTimeout(() => playTone(783.99, 0.18, 'triangle', 0.07), 180);
+    }
+
+    function spawnEmojiBurst(emoji, el) {
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const span = document.createElement('span');
+      span.className = 'emoji-burst';
+      span.textContent = emoji;
+      span.style.left = `${rect.left + rect.width / 2}px`;
+      span.style.top = `${rect.top}px`;
+      span.style.setProperty('--drift', `${(Math.random() - 0.5) * 44}px`);
+      span.style.setProperty('--rot', `${(Math.random() - 0.5) * 40}deg`);
+      document.body.appendChild(span);
+      setTimeout(() => span.remove(), 860);
+    }
+
+    function fireConfetti(count = 50) {
+      const canvas = document.getElementById('confettiCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#ccff00', '#ff007f', '#00f2fe', '#7928ca', '#ffffff'];
+      const particles = Array.from({ length: count }, () => ({
+        x: canvas.width / 2 + (Math.random() - 0.5) * 140,
+        y: canvas.height * 0.45,
+        vx: (Math.random() - 0.5) * 12,
+        vy: Math.random() * -11 - 3,
+        size: Math.random() * 7 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 1
+      }));
+
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        particles.forEach((p) => {
+          if (p.life <= 0) return;
+          alive = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.28;
+          p.life -= 0.018;
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.size, p.size);
+        });
+        ctx.globalAlpha = 1;
+        if (alive) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    // =========================================================================
+    // 3. DOM ELEMENT REFERENCES
+    // =========================================================================
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const vibePillsContainer = document.getElementById('vibePillsContainer');
+    const genreFilter = document.getElementById('genreFilter');
+    const priceFilter = document.getElementById('priceFilter');
+    const dateFilter = document.getElementById('dateFilter');
+    const sortFilter = document.getElementById('sortFilter');
+    const resultsCount = document.getElementById('resultsCount');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+    const partyGrid = document.getElementById('partyGrid');
+    const emptyState = document.getElementById('emptyState');
+    const detailsModal = document.getElementById('detailsModal');
+    const modalContent = document.getElementById('modalContent');
+    const listDrawer = document.getElementById('listDrawer');
+    const drawerList = document.getElementById('drawerList');
+    const drawerTotal = document.getElementById('drawerTotal');
+    const copyPlanBtn = document.getElementById('copyPlanBtn');
+    const clearListBtn = document.getElementById('clearListBtn');
+    const navBadge = document.getElementById('navBadge');
+    const floatBadge = document.getElementById('floatBadge');
+    const toastContainer = document.getElementById('toastContainer');
+
+    // =========================================================================
+    // 4. EVENT BINDINGS & INIT
+    // =========================================================================
+    function bindEvents() {
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value.trim().toLowerCase();
+        clearSearchBtn.classList.toggle('hidden', !state.search);
+        renderParties();
+      });
+
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.search) {
+          clearSearch();
+        }
+      });
+
+      genreFilter.addEventListener('change', (e) => {
+        state.genre = e.target.value;
+        renderParties();
+      });
+
+      priceFilter.addEventListener('change', (e) => {
+        state.price = e.target.value;
+        renderParties();
+      });
+
+      dateFilter.addEventListener('change', (e) => {
+        state.date = e.target.value;
+        renderParties();
+      });
+
+      sortFilter.addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        renderParties();
+      });
+    }
+
+    function init() {
+      renderVibePills();
+      bindEvents();
+      initCursorGlow();
+      updateBadges();
+      renderParties();
+      lucide.createIcons();
+    }
+
+    function initCursorGlow() {
+      const glow = document.getElementById('cursorGlow');
+      if (!glow) return;
+      document.addEventListener('mousemove', (e) => {
+        glow.style.opacity = '1';
+        glow.style.left = `${e.clientX}px`;
+        glow.style.top = `${e.clientY}px`;
+      });
+      document.addEventListener('mouseleave', () => {
+        glow.style.opacity = '0';
+      });
+    }
+
+    // =========================================================================
+    // 5. FILTERING & RENDERING
+    // =========================================================================
+    function renderVibePills() {
+      vibePillsContainer.innerHTML = VIBE_OPTIONS.map((vibe) => {
+        const isActive = state.vibe === vibe;
+        return `
+          <button
+            onclick="selectVibe('${vibe}')"
+            class="shrink-0 px-4 py-2 rounded-full text-xs font-space font-bold uppercase tracking-wider border transition-all active:scale-95 ${
+              isActive
+                ? 'bg-lime text-black border-lime shadow-neon-lime'
+                : 'bg-white/5 text-zinc-300 border-white/10 hover:border-white/30 hover:text-white'
+            }"
+          >
+            ${vibe === 'All Vibes' ? '✦ ' : ''}${vibe}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectVibe(vibe) {
+      state.vibe = vibe;
+      renderVibePills();
+      renderParties();
+    }
+
+    function quickSchedule(val) {
+      state.date = val;
+      dateFilter.value = val;
+      renderParties();
+      document.getElementById('partyGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function quickPrice(val) {
+      state.price = val;
+      priceFilter.value = val;
+      renderParties();
+      document.getElementById('partyGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function clearSearch() {
+      searchInput.value = '';
+      state.search = '';
+      clearSearchBtn.classList.add('hidden');
+      renderParties();
+    }
+
+    function resetAllFilters() {
+      state.search = '';
+      state.vibe = 'All Vibes';
+      state.genre = 'all';
+      state.price = 'all';
+      state.date = 'all';
+      state.sort = 'hype';
+      state.mood = null;
+
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      genreFilter.value = 'all';
+      priceFilter.value = 'all';
+      dateFilter.value = 'all';
+      sortFilter.value = 'hype';
+
+      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('bg-lime', 'bg-cyan', 'bg-magenta', 'text-black', 'border-transparent'));
+      document.getElementById('moodStatusText').textContent = 'Pick a mood to auto-tune the feed for your squad.';
+      document.getElementById('heroSubtitle').textContent = 'No more dead group chats. Filter underground raves, rooftop sets, and free-cover jams by vibe, beat, and budget—then copy the itinerary straight to the GC.';
+
+      renderVibePills();
+      renderParties();
+      playTone(440, 0.08, 'triangle', 0.05);
+      showToast('Filters cleared — showing all drops ✦', 'lime');
+    }
+
+    function setMood(moodKey) {
+      const cfg = MOOD_CONFIG[moodKey];
+      if (!cfg) return;
+      state.mood = moodKey;
+      state.vibe = cfg.vibe;
+      state.price = cfg.price;
+      state.date = cfg.date;
+      priceFilter.value = cfg.price;
+      dateFilter.value = cfg.date;
+
+      document.getElementById('moodStatusText').textContent = cfg.label;
+      document.getElementById('heroSubtitle').textContent = cfg.subtitle;
+
+      document.querySelectorAll('.mood-btn').forEach(btn => {
+        btn.classList.remove('bg-lime', 'bg-cyan', 'bg-magenta', 'text-black', 'border-transparent');
+        if (btn.dataset.mood === moodKey) {
+          const activeClass = moodKey === 'chill' ? 'bg-cyan' : moodKey === 'main' ? 'bg-magenta' : 'bg-lime';
+          btn.classList.add(activeClass, 'text-black', 'border-transparent');
+        }
+      });
+
+      playTone(moodKey === 'full' ? 740 : moodKey === 'main' ? 580 : 420, 0.12, 'triangle', 0.07);
+      renderVibePills();
+      renderParties();
+      showToast(`Mood locked: ${cfg.vibe} ⚡`, moodKey === 'chill' ? 'cyan' : moodKey === 'main' ? 'magenta' : 'lime');
+    }
+
+    function getFilteredParties() {
+      let filtered = PARTIES.filter((p) => {
+        // Search match (title, venue, district, DJs)
+        if (state.search) {
+          const djText = p.lineup.map(l => l.dj).join(' ').toLowerCase();
+          const haystack = `${p.title} ${p.venue} ${p.district} ${p.vibe} ${djText}`.toLowerCase();
+          if (!haystack.includes(state.search)) return false;
+        }
+        // Vibe match
+        if (state.vibe !== 'All Vibes' && p.vibe !== state.vibe) return false;
+        // Genre match
+        if (state.genre !== 'all' && !p.genres.includes(state.genre)) return false;
+        // Date match
+        if (state.date !== 'all' && p.dateCategory !== state.date) return false;
+        // Price match
+        if (state.price === 'free' && p.price !== 0) return false;
+        if (state.price === 'under300' && (p.price === 0 || p.price >= 300)) return false;
+        if (state.price === '300to700' && (p.price < 300 || p.price > 700)) return false;
+        if (state.price === 'over700' && p.price <= 700) return false;
+
+        return true;
+      });
+
+      // Sorting
+      if (state.sort === 'hype') {
+        filtered.sort((a, b) => b.going - a.going);
+      } else if (state.sort === 'priceAsc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (state.sort === 'dateAsc') {
+        filtered.sort((a, b) => a.dateSort - b.dateSort);
+      }
+
+      return filtered;
+    }
+
+    function renderParties() {
+      const filtered = getFilteredParties();
+
+      // Update results count & Reset button visibility
+      resultsCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'party' : 'parties'}`;
+      const hasActiveFilters = state.search || state.vibe !== 'All Vibes' || state.genre !== 'all' || state.price !== 'all' || state.date !== 'all';
+      resetFiltersBtn.classList.toggle('hidden', !hasActiveFilters);
+      resetFiltersBtn.classList.toggle('inline-flex', hasActiveFilters);
+
+      if (filtered.length === 0) {
+        partyGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        emptyState.classList.add('flex');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      emptyState.classList.remove('flex');
+
+      partyGrid.innerHTML = filtered.map((party) => {
+        const isSaved = state.savedIds.includes(party.id);
+        return `
+          <article class="party-card rounded-3xl overflow-hidden flex flex-col cursor-pointer group" onclick="openModal('${party.id}')">
+            
+            <!-- Poster Visual Header -->
+            <div class="relative h-52 w-full overflow-hidden" style="background: ${party.gradient};">
+              <img
+                src="${party.image}"
+                alt="${party.title}"
+                loading="lazy"
+                onerror="this.style.display='none'"
+                class="w-full h-full object-cover opacity-75 group-hover:scale-105 group-hover:opacity-90 transition-all duration-500"
+              />
+              <!-- Bottom Dark Fade -->
+              <div class="absolute inset-0 bg-gradient-to-t from-[#121216] via-[#121216]/25 to-transparent"></div>
+
+              <!-- Tilted Sticker Badge -->
+              <span class="sticker absolute top-3.5 left-3.5 px-3 py-1 rounded-md font-space font-extrabold text-[11px] uppercase tracking-wider ${party.stickerColor}">
+                ${party.sticker}
+              </span>
+
+              <!-- Save / Heart Button -->
+              <button
+                onclick="event.stopPropagation(); toggleSave('${party.id}', this)"
+                aria-label="Save party"
+                class="absolute top-3.5 right-3.5 w-10 h-10 rounded-full backdrop-blur-md border flex items-center justify-center transition-all active:scale-90 ${
+                  isSaved
+                    ? 'bg-magenta border-magenta text-white shadow-neon-magenta'
+                    : 'bg-black/50 border-white/20 text-white hover:border-lime hover:text-lime'
+                }"
+              >
+                <i data-lucide="heart" class="w-4 h-4 ${isSaved ? 'fill-current' : ''}"></i>
+              </button>
+
+              <!-- Price Tag Pill -->
+              <div class="absolute bottom-3 left-4 flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/15 font-space font-extrabold text-sm ${party.price === 0 ? 'text-cyan' : 'text-lime'}">
+                  ${party.priceLabel}
+                </span>
+                <span class="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-[11px] font-medium text-zinc-200 flex items-center gap-1">
+                  🔥 ${party.going} going
+                </span>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 text-xs font-space font-bold uppercase tracking-wider text-magenta mb-1.5">
+                <span>${party.dateLabel}</span>
+                <span class="text-zinc-400">${party.time.split('–')[0].trim()}</span>
+              </div>
+
+              <h3 class="font-syne font-extrabold text-xl text-white leading-snug mb-2 group-hover:text-lime transition-colors">
+                ${party.title}
+              </h3>
+
+              <p class="text-xs text-zinc-400 flex items-center gap-1.5 mb-4">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-cyan shrink-0"></i>
+                <span class="truncate">${party.venue} • ${party.district}</span>
+              </p>
+
+              <!-- Genre & Vibe Tags -->
+              <div class="flex flex-wrap gap-1.5 mb-3 mt-auto">
+                <span class="px-2.5 py-1 rounded-lg bg-white/10 text-zinc-200 text-[11px] font-medium">
+                  ${party.vibe}
+                </span>
+                ${party.genres.map(g => `
+                  <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-zinc-400 text-[11px]">
+                    ${g}
+                  </span>
+                `).join('')}
+              </div>
+
+              <!-- Emoji Vibe Reactions -->
+              <div class="flex flex-wrap items-center gap-1.5 mb-4" onclick="event.stopPropagation()">
+                ${REACTION_EMOJIS.map(emoji => {
+                  const key = `${party.id}_${emoji}`;
+                  const count = state.reactions[key] || 0;
+                  return `
+                    <button
+                      onclick="reactToParty('${party.id}', '${emoji}', this)"
+                      class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 hover:border-lime/50 text-xs flex items-center gap-1 transition-all active:scale-90 ${count > 0 ? 'border-magenta/40 bg-magenta/10 text-white' : 'text-zinc-300'}"
+                    >
+                      <span>${emoji}</span>
+                      <span class="font-space font-bold text-[10px] ${count > 0 ? 'text-lime' : 'text-zinc-500'}">${count > 0 ? count : ''}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Footer Action -->
+              <div class="pt-3.5 border-t border-white/10 flex items-center justify-between">
+                <span class="text-xs font-space font-bold uppercase tracking-wider text-white group-hover:text-lime transition-colors flex items-center gap-1.5">
+                  View Details <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </span>
+                <span class="text-[11px] text-zinc-500 font-medium">
+                  ${isSaved ? 'Saved ✓' : 'Tap to explore'}
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function reactToParty(partyId, emoji, btnEl) {
+      const key = `${partyId}_${emoji}`;
+      state.reactions[key] = (state.reactions[key] || 0) + 1;
+      localStorage.setItem('ragasa_reactions', JSON.stringify(state.reactions));
+      spawnEmojiBurst(emoji, btnEl);
+      playTone(540 + Math.random() * 180, 0.07, 'sine', 0.06);
+      renderParties();
+    }
+
+    // =========================================================================
+    // 6. SAVE / LOCALSTORAGE LOGIC
+    // =========================================================================
+    function toggleSave(id, btnEl = null) {
+      const party = PARTIES.find(p => p.id === id);
+      if (!party) return;
+
+      const idx = state.savedIds.indexOf(id);
+      let added = false;
+      if (idx === -1) {
+        state.savedIds.push(id);
+        added = true;
+      } else {
+        state.savedIds.splice(idx, 1);
+      }
+
+      localStorage.setItem('ragasa_saved_parties', JSON.stringify(state.savedIds));
+      updateBadges();
+      renderParties();
+      renderDrawerContent();
+
+      if (added) {
+        fireConfetti(42);
+        playTone(680, 0.12, 'triangle', 0.07);
+      } else {
+        playTone(320, 0.08, 'sine', 0.04);
+      }
+
+      localStorage.setItem('ragasa_saved_parties', JSON.stringify(state.savedIds));
+      updateBadges();
+      renderParties();
+      renderDrawerContent();
+
+      if (btnEl) {
+        btnEl.classList.remove('animate-pop');
+        void btnEl.offsetWidth;
+        btnEl.classList.add('animate-pop');
+      }
+
+      // If modal is open for this party, refresh button inside modal
+      const modalSaveBtn = document.getElementById('modalSaveBtn');
+      if (modalSaveBtn && modalSaveBtn.dataset.partyId === id) {
+        modalSaveBtn.innerHTML = added
+          ? `<i data-lucide="check" class="w-4 h-4"></i> Saved to My Night`
+          : `<i data-lucide="heart" class="w-4 h-4"></i> Add to My Night`;
+        modalSaveBtn.className = added
+          ? 'flex-1 py-3.5 px-5 rounded-2xl bg-magenta text-white font-space font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-neon-magenta transition-all active:scale-95'
+          : 'flex-1 py-3.5 px-5 rounded-2xl bg-lime text-black font-space font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 hover:shadow-neon-lime transition-all active:scale-95';
+        lucide.createIcons();
+      }
+
+      showToast(
+        added ? `Added "${party.title}" to My Night 🖤` : `Removed from My Night`,
+        added ? 'lime' : 'magenta'
+      );
+    }
+
+    function updateBadges() {
+      const count = state.savedIds.length;
+      navBadge.textContent = count;
+      floatBadge.textContent = count;
+      navBadge.classList.add('animate-pop');
+      setTimeout(() => navBadge.classList.remove('animate-pop'), 380);
+    }
+
+    // =========================================================================
+    // 7. PARTY DETAILS MODAL
+    // =========================================================================
+    function openModal(id) {
+      const party = PARTIES.find(p => p.id === id);
+      if (!party) return;
+
+      const isSaved = state.savedIds.includes(party.id);
+
+      modalContent.innerHTML = `
+        <!-- Hero Flyer -->
+        <div class="relative h-60 sm:h-72 w-full overflow-hidden" style="background: ${party.gradient};">
+          <img
+            src="${party.image}"
+            alt="${party.title}"
+            onerror="this.style.display='none'"
+            class="w-full h-full object-cover opacity-80"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#111115] via-[#111115]/30 to-transparent"></div>
+          <span class="sticker absolute bottom-5 left-6 px-3 py-1 rounded-md font-space font-extrabold text-xs uppercase tracking-wider ${party.stickerColor}">
+            ${party.sticker}
+          </span>
+        </div>
+
+        <!-- Details Body -->
+        <div class="p-6 sm:p-8 space-y-6">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-space font-bold uppercase tracking-wider text-magenta mb-2">
+              <span>${party.dateLabel}</span>
+              <span class="text-zinc-600">•</span>
+              <span class="text-zinc-300">${party.time}</span>
+              <span class="text-zinc-600">•</span>
+              <span class="text-lime">🔥 ${party.going} Going</span>
+            </div>
+            <h2 class="font-syne font-extrabold text-2xl sm:text-4xl text-white leading-tight mb-2">
+              ${party.title}
+            </h2>
+            <p class="text-sm text-zinc-300 flex items-center gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-cyan shrink-0"></i>
+              ${party.venue} — ${party.address}
+            </p>
+          </div>
+
+          <p class="text-zinc-300 text-sm sm:text-base leading-relaxed">
+            ${party.description}
+          </p>
+
+          <!-- Vibe Check Box -->
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+            <h4 class="font-space font-bold text-xs uppercase tracking-widest text-lime mb-1.5 flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Vibe Check Notes
+            </h4>
+            <p class="text-sm text-zinc-200">${party.vibeNotes}</p>
+          </div>
+
+          <!-- Two-Column Info: Lineup & Price Breakdown -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- DJ Lineup -->
+            <div class="p-4 rounded-2xl bg-[#18181f] border border-white/10">
+              <h4 class="font-space font-bold text-xs uppercase tracking-widest text-cyan mb-3 flex items-center gap-1.5">
+                <i data-lucide="headphones" class="w-3.5 h-3.5"></i> Set Times / Lineup
+              </h4>
+              <ul class="space-y-2.5">
+                ${party.lineup.map(slot => `
+                  <li class="flex items-center justify-between text-sm border-b border-white/5 pb-2 last:border-0 last:pb-0">
+                    <span class="text-zinc-400 font-space text-xs">${slot.time}</span>
+                    <span class="text-white font-semibold">${slot.dj}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <!-- Entrance Tiers -->
+            <div class="p-4 rounded-2xl bg-[#18181f] border border-white/10">
+              <h4 class="font-space font-bold text-xs uppercase tracking-widest text-lime mb-3 flex items-center gap-1.5">
+                <i data-lucide="ticket" class="w-3.5 h-3.5"></i> Entrance Breakdown
+              </h4>
+              <ul class="space-y-2.5">
+                ${party.priceTiers.map(tier => `
+                  <li class="flex flex-col border-b border-white/5 pb-2 last:border-0 last:pb-0">
+                    <span class="text-zinc-400 text-xs">${tier.name}</span>
+                    <span class="text-white font-space font-bold text-sm">${tier.cost}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Dress Code & Rules -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-zinc-400">
+            <div class="p-3.5 rounded-xl bg-white/5 border border-white/5">
+              <strong class="text-white font-space uppercase tracking-wider block mb-1">Dress Code</strong>
+              ${party.dressCode}
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/5 border border-white/5">
+              <strong class="text-white font-space uppercase tracking-wider block mb-1">House Rules</strong>
+              ${party.rules}
+            </div>
+          </div>
+
+          <!-- Modal Action Buttons -->
+          <div class="pt-2 flex flex-col sm:flex-row gap-3">
+            <button
+              id="modalSaveBtn"
+              data-party-id="${party.id}"
+              onclick="toggleSave('${party.id}')"
+              class="${
+                isSaved
+                  ? 'flex-1 py-3.5 px-5 rounded-2xl bg-magenta text-white font-space font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-neon-magenta transition-all active:scale-95'
+                  : 'flex-1 py-3.5 px-5 rounded-2xl bg-lime text-black font-space font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 hover:shadow-neon-lime transition-all active:scale-95'
+              }"
+            >
+              <i data-lucide="${isSaved ? 'check' : 'heart'}" class="w-4 h-4"></i>
+              ${isSaved ? 'Saved to My Night' : 'Add to My Night'}
+            </button>
+            <button
+              onclick="sharePartyToGC('${party.id}')"
+              class="py-3.5 px-5 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/15 font-space font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all active:scale-95"
+            >
+              <i data-lucide="share-2" class="w-4 h-4 text-cyan"></i> Share with GC
+            </button>
+          </div>
+        </div>
+      `;
+
+      detailsModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      detailsModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // =========================================================================
+    // 8. "MY NIGHT OUT" DRAWER
+    // =========================================================================
+    function openDrawer() {
+      renderDrawerContent();
+      listDrawer.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      listDrawer.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function renderDrawerContent() {
+      const savedParties = state.savedIds
+        .map(id => PARTIES.find(p => p.id === id))
+        .filter(Boolean)
+        .sort((a, b) => a.dateSort - b.dateSort);
+
+      const totalCost = savedParties.reduce((sum, p) => sum + p.price, 0);
+      drawerTotal.textContent = totalCost === 0 ? 'FREE' : `₱${totalCost.toLocaleString()}`;
+
+      // Update Split the Bill calculator
+      const perPax = Math.ceil(totalCost / Math.max(1, state.squadSize));
+      const perPersonEl = document.getElementById('perPersonTotal');
+      const squadValEl = document.getElementById('squadSizeVal');
+      if (perPersonEl) perPersonEl.textContent = totalCost === 0 ? 'FREE / pax' : `₱${perPax.toLocaleString()} / pax`;
+      if (squadValEl) squadValEl.textContent = `${state.squadSize} pax`;
+
+      // Update Chaos Level Meter
+      const count = savedParties.length;
+      const chaosPct = Math.min(100, count * 25);
+      const chaosBar = document.getElementById('chaosBar');
+      const chaosLabel = document.getElementById('chaosLabel');
+      if (chaosBar && chaosLabel) {
+        chaosBar.style.width = `${chaosPct}%`;
+        if (count === 0) chaosLabel.textContent = '🧘 Hydrated & Home';
+        else if (count === 1) chaosLabel.textContent = '😎 Chill Warm-Up';
+        else if (count === 2) chaosLabel.textContent = '🕺 Certified Night Out';
+        else if (count === 3) chaosLabel.textContent = '🔥 Main Character Era';
+        else chaosLabel.textContent = '💀 UNHINGED / NO SLEEP';
+      }
+
+      // Randomize Pre-Game Reminder
+      const remEl = document.getElementById('pregameReminder');
+      if (remEl) {
+        remEl.textContent = PREGAME_REMINDERS[Math.floor(Math.random() * PREGAME_REMINDERS.length)];
+      }
+
+      copyPlanBtn.disabled = savedParties.length === 0;
+      copyPlanBtn.classList.toggle('opacity-40', savedParties.length === 0);
+      copyPlanBtn.classList.toggle('cursor-not-allowed', savedParties.length === 0);
+      clearListBtn.classList.toggle('hidden', savedParties.length === 0);
+
+      if (savedParties.length === 0) {
+        drawerList.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-16 px-4">
+            <div class="text-5xl mb-3">🎟️</div>
+            <h3 class="font-syne font-bold text-xl text-white mb-1.5">Your night is wide open</h3>
+            <p class="text-xs text-zinc-400 max-w-xs leading-relaxed">
+              Tap the heart icon on any party to build your itinerary and split the budget with your friends.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      drawerList.innerHTML = savedParties.map((party, idx) => `
+        <div class="relative pl-5 border-l-2 border-lime/40">
+          <div class="absolute -left-[7px] top-4 w-3 h-3 rounded-full bg-lime shadow-neon-lime"></div>
+          <div class="p-4 rounded-2xl bg-[#18181f] border border-white/10 hover:border-white/25 transition-colors">
+            <div class="flex items-start justify-between gap-2 mb-1">
+              <span class="text-[11px] font-space font-bold uppercase tracking-wider text-magenta">
+                Stop #${idx + 1} • ${party.dateLabel}
+              </span>
+              <button
+                onclick="toggleSave('${party.id}')"
+                class="text-zinc-500 hover:text-magenta transition-colors p-1 -mr-1 -mt-1"
+                title="Remove from list"
+              >
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <h4 onclick="closeDrawer(); openModal('${party.id}')" class="font-syne font-bold text-base text-white hover:text-lime cursor-pointer transition-colors mb-1">
+              ${party.title}
+            </h4>
+            <p class="text-xs text-zinc-400 flex items-center gap-1 mb-2.5">
+              <i data-lucide="map-pin" class="w-3 h-3 text-cyan"></i> ${party.venue} (${party.district})
+            </p>
+            <div class="flex items-center justify-between pt-2 border-t border-white/5 text-xs font-space">
+              <span class="text-zinc-300">${party.time}</span>
+              <span class="font-bold ${party.price === 0 ? 'text-cyan' : 'text-lime'}">${party.priceLabel}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function clearSavedList() {
+      state.savedIds = [];
+      localStorage.setItem('ragasa_saved_parties', '[]');
+      updateBadges();
+      renderParties();
+      renderDrawerContent();
+      showToast('Cleared your saved list', 'magenta');
+    }
+
+    function changeSquadSize(delta) {
+      state.squadSize = Math.max(1, Math.min(20, state.squadSize + delta));
+      playTone(delta > 0 ? 520 : 390, 0.06, 'sine', 0.05);
+      renderDrawerContent();
+    }
+
+    // =========================================================================
+    // 8B. 'SPIN THE NIGHT' PARTY ROULETTE
+    // =========================================================================
+    function openRoulette() {
+      state.roulettePickId = null;
+      document.getElementById('rouletteResultActions').classList.add('hidden');
+      document.getElementById('spinTriggerBtn').textContent = '🎰 Spin Now!';
+      document.getElementById('rouletteEmoji').textContent = '🪩';
+      document.getElementById('rouletteTitle').textContent = 'Hit SPIN to roll the dice';
+      document.getElementById('rouletteMeta').textContent = `Picking from ${getFilteredParties().length || PARTIES.length} parties`;
+      document.getElementById('rouletteModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeRoulette() {
+      document.getElementById('rouletteModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function runRouletteSpin() {
+      if (state.isSpinning) return;
+      const pool = getFilteredParties().length > 0 ? getFilteredParties() : PARTIES;
+      state.isSpinning = true;
+      document.getElementById('rouletteResultActions').classList.add('hidden');
+      const spinBtn = document.getElementById('spinTriggerBtn');
+      spinBtn.textContent = 'Spinning... 🎲';
+
+      const winEl = document.getElementById('rouletteWindow');
+      const titleEl = document.getElementById('rouletteTitle');
+      const metaEl = document.getElementById('rouletteMeta');
+      const emojiEl = document.getElementById('rouletteEmoji');
+
+      let ticks = 0;
+      const maxTicks = 18;
+      const timer = setInterval(() => {
+        const rand = pool[Math.floor(Math.random() * pool.length)];
+        emojiEl.textContent = ['🔥', '🪩', '🎧', '⚡', '🍹'][ticks % 5];
+        titleEl.textContent = rand.title;
+        metaEl.textContent = `${rand.venue} • ${rand.priceLabel}`;
+        winEl.classList.toggle('border-lime');
+        winEl.classList.toggle('border-magenta');
+        playTone(300 + ticks * 28, 0.045, 'square', 0.03);
+        ticks++;
+        if (ticks >= maxTicks) {
+          clearInterval(timer);
+          state.isSpinning = false;
+          state.roulettePickId = rand.id;
+          emojiEl.textContent = '🎉';
+          titleEl.textContent = rand.title;
+          metaEl.textContent = `${rand.dateLabel} • ${rand.venue} • ${rand.priceLabel}`;
+          spinBtn.textContent = '🔄 Spin Again';
+          document.getElementById('rouletteResultActions').classList.remove('hidden');
+          fireConfetti(90);
+          playWinChime();
+          showToast(`Fate picked: ${rand.title} 🎰`, 'lime');
+        }
+      }, 95);
+    }
+
+    function lockRoulettePick() {
+      if (!state.roulettePickId) return;
+      if (!state.savedIds.includes(state.roulettePickId)) {
+        toggleSave(state.roulettePickId);
+      } else {
+        showToast('Already locked in your My Night list! ✓', 'cyan');
+      }
+      closeRoulette();
+      openDrawer();
+    }
+
+    function viewRoulettePick() {
+      if (!state.roulettePickId) return;
+      const id = state.roulettePickId;
+      closeRoulette();
+      openModal(id);
+    }
+
+    // =========================================================================
+    // 9. CLIPBOARD & TOAST HELPERS
+    // =========================================================================
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopyText(text));
+      } else {
+        fallbackCopyText(text);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) { /* ignore copy errors */ }
+      document.body.removeChild(textarea);
+    }
+
+    function sharePartyToGC(id) {
+      const party = PARTIES.find(p => p.id === id);
+      if (!party) return;
+
+      const msg = `🔥 YO SQUAD! Let's pull up to:\n\n` +
+        `🎉 ${party.title}\n` +
+        `📅 ${party.dateLabel} | ${party.time}\n` +
+        `📍 ${party.venue}, ${party.district}\n` +
+        `🎟️ Door: ${party.priceLabel}\n` +
+        `🎧 Vibe: ${party.vibe} (${party.genres.join(', ')})\n\n` +
+        `Who's down?? Found on RAGASA ⚡`;
+
+      copyTextToClipboard(msg);
+      showToast('Hype invite copied! Paste it in the GC 🚀', 'cyan');
+    }
+
+    function copySquadPlan() {
+      const savedParties = state.savedIds
+        .map(id => PARTIES.find(p => p.id === id))
+        .filter(Boolean)
+        .sort((a, b) => a.dateSort - b.dateSort);
+
+      if (savedParties.length === 0) return;
+
+      const total = savedParties.reduce((sum, p) => sum + p.price, 0);
+      let msg = `⚡ RAGASA SQUAD ITINERARY ⚡\n\n`;
+      savedParties.forEach((p, i) => {
+        msg += `${i + 1}. ${p.title}\n   📅 ${p.dateLabel} (${p.time})\n   📍 ${p.venue} • ${p.district}\n   🎟️ ${p.priceLabel}\n\n`;
+      });
+      msg += `💰 Est. Door Total: ${total === 0 ? 'FREE!' : '₱' + total.toLocaleString()}/pax\n`;
+      msg += `React if you're locked in! 🪩🔥`;
+
+      copyTextToClipboard(msg);
+      fireConfetti(60);
+      playWinChime();
+      showToast('Squad plan copied! Go drop it in the GC ✨', 'lime');
+    }
+
+    function showToast(message, accent = 'lime') {
+      const colorMap = {
+        lime: 'border-lime text-lime shadow-neon-lime',
+        magenta: 'border-magenta text-magenta shadow-neon-magenta',
+        cyan: 'border-cyan text-cyan shadow-neon-cyan'
+      };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto w-full px-4 py-3 rounded-2xl bg-[#111116]/95 backdrop-blur-xl border ${colorMap[accent] || colorMap.lime} font-space font-bold text-xs tracking-wide text-center transition-all duration-300 opacity-0 -translate-y-2`;
+      toast.textContent = message;
+
+      toastContainer.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', '-translate-y-2');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // Boot App
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
